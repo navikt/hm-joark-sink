@@ -3,7 +3,6 @@ package no.nav.hjelpemidler.joark.sink.pdf
 import no.nav.hjelpemidler.domain.kodeverk.NavSkjema
 import no.nav.hjelpemidler.joark.sink.domain.Språkkode
 import no.nav.hjelpemidler.joark.sink.førstesidegenerator.models.Adresse
-import no.nav.hjelpemidler.joark.sink.førstesidegenerator.models.Arkivsak
 import no.nav.hjelpemidler.joark.sink.førstesidegenerator.models.Bruker
 import no.nav.hjelpemidler.joark.sink.førstesidegenerator.models.PostFoerstesideRequest
 import no.nav.hjelpemidler.joark.sink.førstesidegenerator.models.PostFoerstesideRequest.Foerstesidetype
@@ -12,7 +11,6 @@ import no.nav.hjelpemidler.joark.sink.saf.enums.Tema
 class OpprettFørstesideRequestConfigurer(
     val tittel: String,
     val fnrBruker: String,
-    val sakId: String,
 ) {
     var språkkode: Språkkode = Språkkode.NB
     var adresse: Adresse = defaultAdresse
@@ -38,7 +36,6 @@ class OpprettFørstesideRequestConfigurer(
         navSkjemaId = navSkjema?.kode,
         dokumentlisteFoersteside = vedlegg[språkkode],
         enhetsnummer = enhetsnummer,
-        arkivsak = Arkivsak(arkivsaksystem = Arkivsak.Arkivsaksystem.GSAK, arkivsaksnummer = sakId),
     )
 }
 
