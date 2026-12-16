@@ -30,6 +30,7 @@ import no.nav.hjelpemidler.joark.sink.domain.Sakstype
 import no.nav.hjelpemidler.joark.sink.domain.Vedlegg
 import no.nav.hjelpemidler.joark.sink.domain.VedleggMetadata
 import no.nav.hjelpemidler.joark.sink.metrics.Prometheus
+import no.nav.hjelpemidler.joark.sink.pdf.Førsteside
 import no.nav.hjelpemidler.joark.sink.pdf.FørstesidegeneratorClient
 import no.nav.hjelpemidler.joark.sink.pdf.OpprettFørstesideRequestConfigurer
 import no.nav.hjelpemidler.joark.sink.pdf.PdfGeneratorClient
@@ -82,14 +83,16 @@ class JournalpostService(
         fnrBruker: String,
         dokument: ByteArray,
         block: OpprettFørstesideRequestConfigurer.() -> Unit = {},
-    ): ByteArray {
+    ): Førsteside {
         val lagRequest = OpprettFørstesideRequestConfigurer(tittel, fnrBruker).apply(block)
 
         log.info { "Lager førsteside til dokument, tittel: '${lagRequest.tittel}', brevkode: ${lagRequest.navSkjema}" }
 
         val førsteside = førstesidegeneratorClient.lagFørsteside(lagRequest())
 
-        return pdfGeneratorClient.kombinerPdf(dokument, førsteside.fysiskDokument)
+        return førsteside.copy(
+            fysiskDokument = pdfGeneratorClient.kombinerPdf(dokument, førsteside.fysiskDokument),
+        )
     }
 
     suspend fun opprettInngåendeJournalpost(

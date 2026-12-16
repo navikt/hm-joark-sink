@@ -124,14 +124,14 @@ class BrevdistribusjonOpprettetOpprettOgFerdigstillJournalpost(
         }
 
         val navSkjemaEttersendelse = navSkjemaEttersendelseByDokumenttype[dokumenttype]
-        val fysiskDokument = if (navSkjemaEttersendelse == null) {
-            packet.fysiskDokument
-        } else {
+        val førsteside = navSkjemaEttersendelse?.let {
             journalpostService.genererFørsteside(packet.dokumenttittel, fnrBruker, packet.fysiskDokument) {
                 this.språkkode = packet.språkkode
-                this.navSkjema = navSkjemaEttersendelse
+                this.navSkjema = it
             }
         }
+        val fysiskDokument = førsteside?.fysiskDokument ?: packet.fysiskDokument
+        val løpenummer = førsteside?.løpenummer
 
         val journalpostId = journalpostService.opprettUtgåendeJournalpost(
             partIdMottaker = brukerIdMedFnr(fnrMottaker) ?: partIdMottaker,
@@ -163,6 +163,7 @@ class BrevdistribusjonOpprettetOpprettOgFerdigstillJournalpost(
             val dokumenttittel: String,
             val dokumenttype: Dokumenttype,
             val opprettetAv: String?,
+            val løpenummer: String? = null,
             override val eventId: UUID = UUID.randomUUID(),
         ) : KafkaMessage
 
@@ -178,6 +179,7 @@ class BrevdistribusjonOpprettetOpprettOgFerdigstillJournalpost(
                 dokumenttittel = dokumenttittel,
                 dokumenttype = dokumenttype,
                 opprettetAv = opprettetAv,
+                løpenummer = løpenummer,
             )
         )
     }

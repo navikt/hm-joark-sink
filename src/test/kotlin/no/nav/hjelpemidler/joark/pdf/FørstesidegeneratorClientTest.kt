@@ -42,6 +42,7 @@ class FørstesidegeneratorClientTest {
             }
         })
         val lagRequest = OpprettFørstesideRequestConfigurer("test", "")
-        client.lagFørsteside(lagRequest())
+        val førsteside = client.lagFørsteside(lagRequest())
+        førsteside.løpenummer shouldBe "1"
     }
 }

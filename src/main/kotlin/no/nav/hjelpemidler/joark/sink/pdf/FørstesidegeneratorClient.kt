@@ -59,7 +59,12 @@ class FørstesidegeneratorClient(
                 val fysiskDokument = checkNotNull(body.foersteside) {
                     "Mangler førsteside i svaret fra førstesidegenerator!"
                 }
-                Førsteside(fysiskDokument, request.overskriftstittel, request.navSkjemaId)
+                Førsteside(
+                    fysiskDokument = fysiskDokument,
+                    tittel = request.overskriftstittel,
+                    brevkode = request.navSkjemaId,
+                    løpenummer = løpenummer,
+                )
             }
 
             else -> response.feilmelding()
