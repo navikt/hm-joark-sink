@@ -163,7 +163,7 @@ class BrevdistribusjonOpprettetOpprettOgFerdigstillJournalpost(
             val dokumenttittel: String,
             val dokumenttype: Dokumenttype,
             val opprettetAv: String?,
-            val løpenummer: String? = null,
+            val løpenummer: String?,
             override val eventId: UUID = UUID.randomUUID(),
         ) : KafkaMessage
 
