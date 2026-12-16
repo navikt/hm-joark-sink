@@ -127,7 +127,7 @@ class BrevdistribusjonOpprettetOpprettOgFerdigstillJournalpost(
         val fysiskDokument = if (navSkjemaEttersendelse == null) {
             packet.fysiskDokument
         } else {
-            journalpostService.genererFørsteside(packet.dokumenttittel, fnrBruker, packet.fysiskDokument) {
+            journalpostService.genererFørsteside(packet.dokumenttittel, fnrBruker, sakId, packet.fysiskDokument) {
                 this.språkkode = packet.språkkode
                 this.navSkjema = navSkjemaEttersendelse
             }

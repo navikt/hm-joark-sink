@@ -80,10 +80,11 @@ class JournalpostService(
     suspend fun genererFørsteside(
         tittel: String,
         fnrBruker: String,
+        sakId: String,
         dokument: ByteArray,
         block: OpprettFørstesideRequestConfigurer.() -> Unit = {},
     ): ByteArray {
-        val lagRequest = OpprettFørstesideRequestConfigurer(tittel, fnrBruker).apply(block)
+        val lagRequest = OpprettFørstesideRequestConfigurer(tittel, fnrBruker, sakId).apply(block)
 
         log.info { "Lager førsteside til dokument, tittel: '${lagRequest.tittel}', brevkode: ${lagRequest.navSkjema}" }
 
