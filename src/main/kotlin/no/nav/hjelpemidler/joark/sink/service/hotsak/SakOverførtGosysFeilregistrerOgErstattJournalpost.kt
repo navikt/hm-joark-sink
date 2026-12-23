@@ -117,7 +117,9 @@ class SakOverførtGosysFeilregistrerOgErstattJournalpost(
     }
 }
 
-private val skipJournalpostId = setOf<String>()
+private val skipJournalpostId = setOf(
+    "776020884",
+)
 private val skipSakId = setOf<String>()
 
 @KafkaEvent("hm-opprettetMottattJournalpost")
